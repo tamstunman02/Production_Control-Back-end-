@@ -2,6 +2,8 @@ import { createRouter, createWebHistory } from 'vue-router'
 import EmployeeLogin from '../components/EmployeeLogin.vue'
 import MenuPage from '../components/MenuPage.vue'
 import ProcessMaster from '../components/ProcessMaster.vue'
+import MaterialMaster from '../components/MaterialMaster.vue'
+import PackageMaster  from '../components/PackageMaster.vue'
 
 const routes = [
   {
@@ -19,6 +21,18 @@ const routes = [
     path: '/processmaster',
     name: 'ProcessMaster',
     component: ProcessMaster,
+    meta: { requiresAuth: true }
+  },
+  {
+    path: '/materialmaster',
+    name: 'MaterialMaster',
+    component: MaterialMaster,
+    meta: { requiresAuth: true }
+  },
+  {
+    path: '/packagemaster',
+    name: 'PackageMaster',
+    component: PackageMaster,
     meta: { requiresAuth: true }
   }
 ]

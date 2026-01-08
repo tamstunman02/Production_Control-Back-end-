@@ -1,9 +1,11 @@
 <script setup>
 import { ref } from 'vue'
 import { useRouter } from 'vue-router'
+import Swal from 'sweetalert2'
+
+
 
 const router = useRouter()
-
 const employeeId = ref('')
 const isLoading = ref(false)
 const errorMessage = ref('')
@@ -53,8 +55,24 @@ const handleLogin = async () => {
     localStorage.setItem('employeeId', employeeId.value)
     localStorage.setItem('employeeName', employee.NMINOP || '')
 
-    // ✅ แสดงชื่อก่อน
-    alert(`ยินดีต้อนรับ คุณ ${employee.NMINOP}`)
+    // 🔔 Toast มุมขวาบน
+    Swal.fire({
+      toast: true,
+      position: 'top-end',
+      icon: 'success',
+      title: `ยินดีต้อนรับ ${employee.NMINOP}`,
+      showConfirmButton: false,
+      timer: 2500,
+      timerProgressBar: true,
+      background: '#fff5f5',
+      iconColor: '#7b1e24'
+    })
+
+
+    // 👉 หน่วงนิดนึงให้ toast โชว์ก่อน
+    setTimeout(() => {
+      router.replace('/menu')
+    }, 1800)
 
     // 👉 ค่อยไปหน้าถัดไป
     router.replace('/menu')

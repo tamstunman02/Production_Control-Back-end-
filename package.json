@@ -15,6 +15,7 @@
     "bootstrap": "^5.3.8",
     "datatables.net": "^2.3.6",
     "datatables.net-dt": "^2.3.6",
+    "sweetalert2": "^11.26.17",
     "vue": "^3.5.26",
     "vue-router": "^4.6.4"
   },

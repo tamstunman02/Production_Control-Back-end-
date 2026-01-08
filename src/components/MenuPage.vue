@@ -1,28 +1,3 @@
-<script setup>
-import { useRouter } from 'vue-router'
-import { onMounted } from 'vue'
-
-const router = useRouter()
-
-onMounted(() => {
-  const isLogin = localStorage.getItem('isLogin') === 'true'
-  if (!isLogin) {
-    router.replace('/')
-  }
-})
-
-const handleProcessMaster = () => {
-  router.push('/processmaster')
-}
-
-const handleLogout = () => {
-  localStorage.removeItem('isLogin')
-  localStorage.removeItem('employeeId')
-  router.replace('/')
-}
-</script>
-
-
 <template>
   <div class="menu-container">
     <div class="menu-box">
@@ -30,8 +5,20 @@ const handleLogout = () => {
       <p class="menu-subtitle">ระบบจัดการ</p>
 
       <div class="menu-buttons">
+        <!-- Process Master -->
         <button class="menu-button" @click="handleProcessMaster">
-          <span class="button-title">Processmaster</span>
+          <span class="button-title">Process Master</span>
+          <span class="button-icon">→</span>
+        </button>
+
+        <!-- Material Master -->
+        <button class="menu-button" @click="handleMaterialMaster">
+          <span class="button-title">Material Master</span>
+          <span class="button-icon">→</span>
+        </button>
+
+        <button class="menu-button" @click="handlePackageMaster">
+          <span class="button-title">Package Master</span>
           <span class="button-icon">→</span>
         </button>
       </div>
@@ -43,11 +30,35 @@ const handleLogout = () => {
   </div>
 </template>
 
+<script setup>
+import { useRouter } from 'vue-router'
+const router = useRouter()
+
+const handleProcessMaster = () => {
+  router.push('/processmaster')
+}
+
+const handleMaterialMaster = () => {
+  router.push('/materialmaster')
+}
+
+const handlePackageMaster = () => {
+  router.push('/packagemaster')
+}
+
+const handleLogout = () => {
+  localStorage.clear()
+  router.replace('/')
+}
+</script>
+
+
 <style scoped>
 .menu-container {
   width: 100vw;
   height: 100vh;
-  min-height: 100svh; /* รองรับมือถือรุ่นใหม่ */
+  min-height: 100svh;
+  /* รองรับมือถือรุ่นใหม่ */
   display: flex;
   justify-content: center;
   align-items: center;
